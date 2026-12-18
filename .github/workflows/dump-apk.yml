@@ -1,0 +1,24 @@
+name: Dump APK as Base64
+on:
+  workflow_dispatch:  # 手动触发
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release asset
+        uses: actions/download-asset@v2
+        with:
+          name: base.apk
+          repository: yc18267718-png/apk-temp
+          tag: v3
+      - name: Encode to Base64
+        run: |
+          base64 -w 0 base.apk > base.b64
+      - name: Upload Base64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: base-apk-b64
+          path: base.b64
+          retention-days: 1
